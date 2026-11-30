@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explore India - Neon Travel</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #101216;
+    color: white;
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 18px 6%;
+    background: #101216;
+    border-bottom: 2px solid #00efff;
+}
+
+.logo {
+    color: #d5ff00;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+nav a:hover {
+    color: #ff45b5;
+}
+
+.hero {
+    min-height: 450px;
+    display: flex;
+    align-items: center;
+    padding: 6%;
+    background:
+        linear-gradient(90deg, #101216ee, #10121655),
+        url("https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1600&q=85")
+        center / cover no-repeat;
+    border-bottom: 3px solid #ff45b5;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.eyebrow {
+    color: #00efff;
+    letter-spacing: 3px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+h1 {
+    font-size: clamp(42px, 7vw, 90px);
+    line-height: 1;
+    margin: 18px 0;
+}
+
+h1 span {
+    color: #d5ff00;
+}
+
+.hero p {
+    margin-bottom: 22px;
+    max-width: 450px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 22px;
+    background: #d5ff00;
+    color: #101216;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #00efff;
+}
+
+section {
+    padding: 45px 6%;
+}
+
+.section-no {
+    color: #ff45b5;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+h2 {
+    font-size: clamp(28px, 4vw, 42px);
+    margin-bottom: 22px;
+}
+
+.destinations {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.place {
+    background: #20242d;
+    border-bottom: 4px solid #00efff;
+    overflow: hidden;
+}
+
+.place:nth-child(2) {
+    border-color: #ff45b5;
+}
+
+.place:nth-child(3) {
+    border-color: #d5ff00;
+}
+
+.place img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+
+.place-info {
+    padding: 18px;
+}
+
+.place h3 {
+    font-size: 25px;
+    color: #d5ff00;
+}
+
+.place span {
+    color: #00efff;
+    font-size: 12px;
+}
+
+.packages {
+    background: #d5ff00;
+    color: #101216;
+}
+
+.ticket {
+    display: grid;
+    grid-template-columns: 1fr 120px;
+    background: #101216;
+    color: white;
+    margin: 12px 0;
+}
+
+.ticket-main {
+    padding: 18px;
+}
+
+.ticket h3 {
+    color: #00efff;
+}
+
+.ticket-stub {
+    display: grid;
+    place-items: center;
+    padding: 15px;
+    border-left: 2px dashed #d5ff00;
+    color: #d5ff00;
+    font-weight: bold;
+}
+
+.tips {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.tip {
+    padding: 18px;
+    border: 1px solid #ff45b5;
+}
+
+.tip b {
+    color: #ff45b5;
+}
+
+.contact {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    background: #20242d;
+}
+
+form {
+    display: grid;
+    gap: 10px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    background: #101216;
+    color: white;
+    border: 1px solid #00efff;
+    font: inherit;
+}
+
+footer {
+    padding: 18px 6%;
+    background: #ff45b5;
+    color: #101216;
+    font-weight: bold;
+}
+
+@media (max-width: 750px) {
+    .destinations {
+        grid-template-columns: 1fr;
+    }
+
+    .contact {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        min-height: 380px;
+    }
+
+    .place img {
+        height: 230px;
+    }
+}
+
+@media (max-width: 500px) {
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    nav {
+        gap: 10px;
+    }
+
+    .tips {
+        grid-template-columns: 1fr;
+    }
+
+    .ticket {
+        grid-template-columns: 1fr;
+    }
+
+    .ticket-stub {
+        border-left: none;
+        border-top: 2px dashed #d5ff00;
+        padding: 8px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="#home" class="logo">EXPLORE INDIA ↗</a>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#destinations">Destinations</a>
+        <a href="#packages">Packages</a>
+        <a href="#tips">Tips</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<main>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="eyebrow">STUDENT TRAVEL / 01</div>
+            <h1>GO BEYOND.<br><span>EXPLORE.</span></h1>
+            <p>Discover incredible destinations,
+               affordable student trips and unforgettable
+               adventures across India.</p>
+            <a href="#destinations" class="btn">
+                Explore destinations →
+            </a>
+        </div>
+    </section>
+
+    <section id="destinations">
+        <div class="section-no">01 / DESTINATIONS</div>
+        <h2>Popular Places</h2>
+
+        <div class="destinations">
+
+            <article class="place">
+                <img
+                    src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=800&q=80"
+                    alt="Beach and ocean in Goa"
+                    loading="lazy">
+
+                <div class="place-info">
+                    <span>COAST / 01</span>
+                    <h3>Goa</h3>
+                    <p>Beaches and coastal adventures.</p>
+                </div>
+            </article>
+
+            <article class="place">
+                <img
+                    src="https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=800&q=80"
+                    alt="Historic architecture in Jaipur"
+                    loading="lazy">
+
+                <div class="place-info">
+                    <span>HERITAGE / 02</span>
+                    <h3>Jaipur</h3>
+                    <p>Forts, palaces and colorful markets.</p>
+                </div>
+            </article>
+
+            <article class="place">
+                <img
+                    src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80"
+                    alt="Mountain landscape"
+                    loading="lazy">
+
+                <div class="place-info">
+                    <span>MOUNTAINS / 03</span>
+                    <h3>Manali</h3>
+                    <p>Mountain trails and scenic views.</p>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <section class="packages" id="packages">
+        <div class="section-no">02 / TOUR PACKAGES</div>
+        <h2>Choose Your Journey</h2>
+
+        <div class="ticket">
+            <div class="ticket-main">
+                <h3>Weekend Getaway</h3>
+                <p>A short, budget-friendly college trip.</p>
+            </div>
+            <div class="ticket-stub">2 DAYS</div>
+        </div>
+
+        <div class="ticket">
+            <div class="ticket-main">
+                <h3>Adventure Trip</h3>
+                <p>Outdoor activities and mountain exploration.</p>
+            </div>
+            <div class="ticket-stub">4 DAYS</div>
+        </div>
+
+        <div class="ticket">
+            <div class="ticket-main">
+                <h3>Heritage Tour</h3>
+                <p>Discover India's history and culture.</p>
+            </div>
+            <div class="ticket-stub">3 DAYS</div>
+        </div>
+    </section>
+
+    <section id="tips">
+        <div class="section-no">03 / TRAVEL TIPS</div>
+        <h2>Travel Smart</h2>
+
+        <div class="tips">
+            <div class="tip">
+                <b>01.</b> Plan your budget before booking.
+            </div>
+            <div class="tip">
+                <b>02.</b> Carry your student ID.
+            </div>
+            <div class="tip">
+                <b>03.</b> Book transport early.
+            </div>
+            <div class="tip">
+                <b>04.</b> Keep emergency contacts handy.
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div>
+            <div class="section-no">04 / CONTACT</div>
+            <h2>Get in Touch</h2>
+            <p>Have a question about student travel?
+               Fill in the contact form.</p>
+        </div>
+
+        <form action="#">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" required>
+
+            <label for="email">Email Address</label>
+            <input type="email" id="email" required>
+
+            <label for="message">Message</label>
+            <textarea id="message" rows="4" required></textarea>
+
+            <button type="submit" class="btn">
+                Send Message
+            </button>
+        </form>
+    </section>
+
+</main>
+
+<footer>
+    EXPLORE INDIA / STUDENT TRAVEL
+</footer>
+
+</body>
+</html>
